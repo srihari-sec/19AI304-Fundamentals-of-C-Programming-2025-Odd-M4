@@ -41,7 +41,62 @@
 ### Step 14: 
   Stop
 # Program:
+#include <stdio.h>
+
+int isLeapYear(int year) {
+    if ((year % 400 == 0) || (year % 4 == 0 && year % 100 != 0))
+        return 1;
+    return 0;
+}
+
+int main() {
+    int day, month, year;
+    int valid = 1;
+
+    printf("Enter date (DD/MM/YYYY): ");
+    scanf("%d/%d/%d", &day, &month, &year);
+
+    /* Check month */
+    if (month < 1 || month > 12) {
+        valid = 0;
+    } else {
+        int maxDays;
+
+        switch (month) {
+            case 1: case 3: case 5: case 7:
+            case 8: case 10: case 12:
+                maxDays = 31;
+                break;
+
+            case 4: case 6: case 9: case 11:
+                maxDays = 30;
+                break;
+
+            case 2:
+                if (isLeapYear(year))
+                    maxDays = 29;
+                else
+                    maxDays = 28;
+                break;
+        }
+
+        if (day < 1 || day > maxDays)
+            valid = 0;
+    }
+
+    if (year < 1)
+        valid = 0;
+
+    if (valid)
+        printf("The entered date is VALID.\n");
+    else
+        printf("The entered date is INVALID.\n");
+
+    return 0;
+}
 # Output:
+<img width="996" height="752" alt="image" src="https://github.com/user-attachments/assets/75bb69e9-240a-4757-8e51-13be0593a0f9" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +144,38 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+#include <stdio.h>
+
+/* Function to find maximum */
+int max(int a, int b) {
+    if (a > b)
+        return a;
+    else
+        return b;
+}
+
+/* Function to find minimum */
+int min(int a, int b) {
+    if (a < b)
+        return a;
+    else
+        return b;
+}
+
+int main() {
+    int num1, num2;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &num1, &num2);
+
+    printf("Maximum = %d\n", max(num1, num2));
+    printf("Minimum = %d\n", min(num1, num2));
+
+    return 0;
+}
 # Output:
+<img width="1006" height="717" alt="image" src="https://github.com/user-attachments/assets/e1d646ee-049e-4dbe-a598-cafc7b0eab6e" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +223,38 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+#include <stdio.h>
+
+/* Function to convert Celsius to Fahrenheit */
+float celsiusToFahrenheit(float celsius) {
+    return (celsius * 9.0 / 5.0) + 32;
+}
+
+/* Function to convert Fahrenheit to Celsius */
+float fahrenheitToCelsius(float fahrenheit) {
+    return (fahrenheit - 32) * 5.0 / 9.0;
+}
+
+int main() {
+    float celsius, fahrenheit;
+
+    printf("Enter temperature in Celsius: ");
+    scanf("%f", &celsius);
+
+    printf("Enter temperature in Fahrenheit: ");
+    scanf("%f", &fahrenheit);
+
+    printf("\n%.2f Celsius = %.2f Fahrenheit\n",
+           celsius, celsiusToFahrenheit(celsius));
+
+    printf("%.2f Fahrenheit = %.2f Celsius\n",
+           fahrenheit, fahrenheitToCelsius(fahrenheit));
+
+    return 0;
+}
 # Output:
+<img width="1007" height="732" alt="image" src="https://github.com/user-attachments/assets/3c441808-45eb-4738-9680-1b4f76553208" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +302,69 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+#include <stdio.h>
+
+/* Function to print matrix in spiral order */
+void spiralPrint(int matrix[4][4], int rows, int cols)
+{
+    int top = 0, bottom = rows - 1;
+    int left = 0, right = cols - 1;
+
+    printf("Spiral Order: ");
+
+    while (top <= bottom && left <= right)
+    {
+        /* Print top row */
+        for (int i = left; i <= right; i++)
+            printf("%d ", matrix[top][i]);
+        top++;
+
+        /* Print right column */
+        for (int i = top; i <= bottom; i++)
+            printf("%d ", matrix[i][right]);
+        right--;
+
+        /* Print bottom row */
+        if (top <= bottom)
+        {
+            for (int i = right; i >= left; i--)
+                printf("%d ", matrix[bottom][i]);
+            bottom--;
+        }
+
+        /* Print left column */
+        if (left <= right)
+        {
+            for (int i = bottom; i >= top; i--)
+                printf("%d ", matrix[i][left]);
+            left++;
+        }
+    }
+
+    printf("\n");
+}
+
+int main()
+{
+    int matrix[4][4];
+
+    printf("Enter 16 elements of the 4x4 matrix:\n");
+
+    for (int i = 0; i < 4; i++)
+    {
+        for (int j = 0; j < 4; j++)
+        {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+
+    spiralPrint(matrix, 4, 4);
+
+    return 0;
+}
 # Output:
+<img width="1062" height="731" alt="image" src="https://github.com/user-attachments/assets/70e58592-7c21-4a91-aa56-34c5bbdee51f" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +399,54 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+/* Function to convert required characters to uppercase */
+void convertUpper(char str[])
+{
+    int len = strlen(str);
+
+    /* First character */
+    str[0] = toupper(str[0]);
+
+    /* Characters before and after each space */
+    for (int i = 0; i < len; i++)
+    {
+        if (str[i] == ' ')
+        {
+            if (i > 0)
+                str[i - 1] = toupper(str[i - 1]);
+
+            if (i < len - 1)
+                str[i + 1] = toupper(str[i + 1]);
+        }
+    }
+
+    /* Last character */
+    str[len - 1] = toupper(str[len - 1]);
+}
+
+int main()
+{
+    char str[100];
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    /* Remove newline if present */
+    str[strcspn(str, "\n")] = '\0';
+
+    convertUpper(str);
+
+    printf("Modified String: %s\n", str);
+
+    return 0;
+}
 # Output:
+<img width="1050" height="717" alt="image" src="https://github.com/user-attachments/assets/05881594-37ff-4869-9226-75a7d20c3d0e" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
